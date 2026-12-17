@@ -111,13 +111,11 @@
 
 </style>
 
-<center>
-
-# Piotr Chodań
-### Case Study / Proof of Work
-### *Analytics & Automation Engineer | Data Analyst*
-
-</center>
+<div style="text-align: center;">
+  <h1>Piotr Chodań</h1>
+  <h2>Case Study / Proof of Work</h2>
+  <p><em>Analytics &amp; Automation Engineer | Data Analyst</em></p>
+</div>
 
 <p style='text-align: justify'>
 Dokument prezentuje skrócony przegląd wybranych narzędzi analityczno-automatyzacyjnych wdrożonych w&nbsp;latach 2024–2026 w warunkach ograniczonej infrastruktury IT (wszystkie fragmenty kodu i&nbsp;formuł zostały zanonimizowane). Przykłady pokazują przekładanie wymagań biznesowych i&nbsp;finansowych na działające rozwiązania w&nbsp;Excelu, Power Query, VBA, Pythonie, integracjach REST API oraz modelach LLM (Gemini).
