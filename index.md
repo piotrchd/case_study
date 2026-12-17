@@ -113,19 +113,28 @@
 
 <div style="text-align: center;">
   <h1>Piotr Chodań</h1>
-  <h2>Case Study / Proof of Work</h2>
+  <h3>Case Study</h3>
   <p><em>Analytics &amp; Automation Engineer | Data Analyst</em></p>
 </div>
 
 <p style='text-align: justify'>
-Dokument prezentuje skrócony przegląd wybranych narzędzi analityczno-automatyzacyjnych wdrożonych w&nbsp;latach 2024–2026 w warunkach ograniczonej infrastruktury IT (wszystkie fragmenty kodu i&nbsp;formuł zostały zanonimizowane). Przykłady pokazują przekładanie wymagań biznesowych i&nbsp;finansowych na działające rozwiązania w&nbsp;Excelu, Power Query, VBA, Pythonie, integracjach REST API oraz modelach LLM (Gemini).
+Dokument prezentuje skrócony przegląd wybranych narzędzi analityczno-automatyzacyjnych wdrożonych w&nbsp;latach 2024–2026 w&nbsp;warunkach ograniczonej infrastruktury IT (wszystkie fragmenty kodu i&nbsp;formuł zostały zanonimizowane). Przykłady pokazują przekładanie wymagań biznesowych i&nbsp;finansowych na działające rozwiązania w&nbsp;Excelu, Power Query, VBA, Pythonie, integracjach REST API oraz modelach LLM (Gemini).
 </p>
+
+### Spis treści
+* **1. Projekty ujęte w CV**
+  * [Automatyzacja MSSF 16](#automatyzacja-mssf-16)
+  * [AI do analizy MPZP](#ai-do-analizy-mpzp)
+  * [Ekstrakcja ograniczeń treści reklamowych](#ekstrakcja-ograniczeń-treści-reklamowych)
+  * [System zarządzania projektem](#system-zarządzania-projektem)
+* **2. [Dodatkowe projekty i wybrane rozwiązania z repozytorium](#2-dodatkowe-projekty-i-wybrane-rozwiązania-z-repozytorium)**
+
 
 ## 1. Projekty ujęte w CV
 
 ### Automatyzacja MSSF 16
 - **Kontekst i cel:** Przed przejęciem przez spółkę dominującą Braughman Group Media Outdoor (BGM) nie raportowała według MSSF 16. Portfel obejmował ok. 500 złożonych umów (zmienne gwarancje czynszu w nieregularnych okresach, stawki postojowe, opłaty zależne od sprzedaży oraz relacje wiele-do-wielu między umowami a nośnikami). Wycena zewnętrznego systemu wynosiła ok. 150 tys. zł. Celem było zbudowanie wewnętrznego narzędzia obsługującego pełen proces wyceny i raportowania.
-- **Technologie:** `Python` (`requests`, `pandas`, `numpy`, `pyxirr` – ekstrakcja danych z Bitrix24 REST API przy pierwszym wdrożeniu, mapowanie słowników, równoległy model weryfikacyjny), `Power Query` (parsowanie JSON, `Table.UnpivotOtherColumns`, stawki WIBOR z CSV, końcowe scalanie raportów), `Excel` (`LET`, `SCAN`, `LAMBDA`, `SEQUENCE`, `XNPV`), `VBA` (generator plików jednostkowych i archiwizacja).
+- **Technologie:** `Python` (`requests`, `pandas`, `numpy`, `pyxirr` – ekstrakcja danych z Bitrix24 REST API przy pierwszym wdrożeniu, mapowanie słowników, równoległy model weryfikacyjny), `Power Query` (parsowanie JSON, `Table.UnpivotOtherColumns`, stawki WIBOR z&nbsp;CSV, końcowe scalanie raportów), `Excel` (`LET`, `SCAN`, `LAMBDA`, `SEQUENCE`, `XNPV`), `VBA` (generator plików jednostkowych i archiwizacja).
 - **Wybrane mechanizmy techniczne:**
   - **Wycena zobowiązania w jednej komórce (`XNPV`):** `LET` buduje w pamięci oś czasu (`SEQUENCE`, `EOMONTH`), pobiera stawki czynszu przez `XLOOKUP` i wylicza zdyskontowane przepływy bez arkuszy pomocniczych.
     ```excel
@@ -176,7 +185,7 @@ Dokument prezentuje skrócony przegląd wybranych narzędzi analityczno-automaty
             df.loc[r, 'BO Zobowiązania'] - df.loc[r, 'Kapitał']
         )
     ```
-  - **Wyrównanie gwarancji i eksport jednostkowy:** formuła `SCAN` + `LAMBDA` uzupełnia brakujące miesiące gwarancji od końca roku, a makro `VBA` kopiuje wzorzec do pamięci, usuwa kolumny robocze i zapisuje osobne pliki w podziale na waluty i umowy niskiej wartości.
+  - **Wyrównanie gwarancji i eksport jednostkowy:** formuła `SCAN` + `LAMBDA` uzupełnia brakujące miesiące gwarancji od końca roku, a skrypt `VBA` kopiuje wzorzec do pamięci, usuwa kolumny robocze i zapisuje osobne pliki w podziale na waluty i umowy niskiej wartości.
 - **Rezultat i status:** Narzędzie wdrożono w BGM, a następnie dostosowano dla spółki dominującej. Zrezygnowano z zewnętrznego systemu (oszczędność ok. 150 tys. zł), raporty przeszły badanie zewnętrznych biegłych rewidentów bez uwag, a czas kwartalnego raportowania skrócono z szacowanych 2–3 tygodni (raporty w BGM nigdy nie były robione ręcznie) do ok. 2 godzin. System jest używany i utrzymywany.
 
 ---
@@ -204,7 +213,7 @@ Dokument prezentuje skrócony przegląd wybranych narzędzi analityczno-automaty
 
 ### Ekstrakcja ograniczeń treści reklamowych
 - **Kontekst i cel:** Zakazy tematyczne reklam (np. alkohol, polityka, konkurencja) były rozproszone w ok. 400 historycznych umowach PDF bez centralnej ewidencji. Prace podzielono na Etap 1 (jesień 2024, bez AI – w Google Colab) oraz Etap 2 (grudzień 2025 – standaryzacja wyników dla nowej spółki dominującej).
-- **Technologie:** Etap 1: `Power Query` (skanowanie ścieżek aktywnych umów), `Python` (`pdf2image`, `pytesseract`, `re` – OCR skanów i wyszukiwanie klauzul na podstawie wyrażeń regularnych oraz gęstości fraz wyszukiwawczych), `Excel` (`SharePoint`, `REGEXTEST`, `REGEXEXTRACT`, odtwarzanie skrótów „j.w.” / „j.n.”). Etap 2: `Python` (`google-genai`, Gemini 2.5, `JSON Schema`), `Power Query`.
+- **Technologie:** Etap 1: `Power Query` (skanowanie ścieżek aktywnych umów), `Python` (`pdf2image`, `pytesseract`, `re` – OCR skanów i&nbsp;wyszukiwanie klauzul na podstawie wyrażeń regularnych oraz gęstości fraz wyszukiwawczych), `Excel` (`SharePoint`, `REGEXTEST`, `REGEXEXTRACT`, odtwarzanie skrótów „j.w.” / „j.n.”). Etap 2: `Python` (`google-genai`, Gemini 2.5, `JSON Schema`), `Power Query`.
 - **Mechanizm techniczny:** Klasyfikacja wybranych klauzul umownych do zamkniętej listy tagów z wymuszonym schematem `JSON Schema` oraz obsługą limitów zapytań przez `Exponential Backoff`.
   ```python
   response_schema = {
@@ -293,7 +302,7 @@ Dokument prezentuje skrócony przegląd wybranych narzędzi analityczno-automaty
     except ValueError:
         print(f"Błąd współrzędnych dla: {name}")
     ```
-- **Rezultat i status:** Ustandaryzowano pracę działu rozwoju i wyeliminowano ręczne aktualizacje mapy dla zarządu. Narzędzie jest w stałym użyciu i jest na bieżąco utrzymywane.
+- **Rezultat i status:** Ustandaryzowano pracę działu rozwoju i wyeliminowano ręczne aktualizacje mapy dla zarządu. Narzędzie jest w&nbsp;stałym użyciu i jest na bieżąco utrzymywane.
 
 ---
 
@@ -316,7 +325,7 @@ def read_table(tabela: str, pola=None):
 ```
 
 ### Ekstraktor i przekształcanie danych z komentarzy oraz wartości komórek (`VBA`)
-Narzędzie dla kontrolingu przekształcające szerokie kalendarze sprzedaży (z adnotacjami transakcyjnymi zapisanymi w komentarzach i wielowierszowych komórkach) do płaskiej tabeli analitycznej. System źródłowy rejestruje wyłącznie aktualny (ostatni) status danego deala, dzięki czemu ekstrakcja ujawniła także anomalie przypisania dwóch deali do jednego nośnika w tym samym miesiącu.
+Narzędzie dla kontrolingu przekształcające szerokie kalendarze sprzedaży (z adnotacjami transakcyjnymi zapisanymi w komentarzach i&nbsp;wielowierszowych komórkach) do płaskiej tabeli analitycznej. System źródłowy rejestruje wyłącznie aktualny (ostatni) status danego deala, dzięki czemu ekstrakcja ujawniła także anomalie przypisania dwóch deali do jednego nośnika w tym samym miesiącu.
 ```vba
 Function ComNorm(rng As Range) As String
     Dim CellCom As String
